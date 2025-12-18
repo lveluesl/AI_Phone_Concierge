@@ -58,6 +58,7 @@ export RPC_LOG_ENABLED="false"
 export AUTH_LOG_ENABLED="false"
 
 echo "Environment variables set for sf1/api development"
+echo "DEEPGRAM_API_KEY: $DEEPGRAM_API_KEY"
 echo "MONGODB_URI: $MONGODB_URI"
 echo "PORT: $PORT"
 
