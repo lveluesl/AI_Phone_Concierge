@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "elevenlabs",
+    srcs = [
+        "provider.go",
+        "tts.go",
+    ],
+    importpath = "sf1/voice-agent/backend/elevenlabs",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//api/models",
+        "//voice-agent/backend/models",
+    ],
+)
+
+go_test(
+    name = "elevenlabs_test",
+    srcs = ["tts_test.go"],
+    embed = [":elevenlabs"],
+    deps = [
+        "//voice-agent/backend/models",
+    ],
+)

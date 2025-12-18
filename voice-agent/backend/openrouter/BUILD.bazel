@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "openrouter",
+    srcs = glob(["*.go"], exclude = ["*_test.go"]),  # client.go, type.go, etc.
+    importpath = "sf1/voice-agent/backend/openrouter",
+    visibility = ["//visibility:public"],
+    # deps = [ ... ]  # add if openrouter imports other packages
+)
+
+go_test(
+    name = "openrouter_test",
+    srcs = [
+        "client_test.go",
+        "type_test.go",
+    ],
+    embed = [":openrouter"],
+    # deps = [ ... ]  # add if tests import extra packages beyond openrouter
+)

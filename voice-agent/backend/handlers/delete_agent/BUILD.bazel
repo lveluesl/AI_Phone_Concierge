@@ -1,0 +1,22 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "delete_agent",
+    srcs = [
+        "handler.go",
+        "types.go",
+        "validator.go",
+        "permissions.go",
+    ],
+    importpath = "sf1/voice-agent/backend/handlers/delete_agent",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//api/httpmw:httpmw",
+        "//voice-agent/backend/models",
+        "//voice-agent/backend/config",
+        "//api/rpc/common:common",
+        "@org_mongodb_go_mongo_driver//bson",
+        "@org_mongodb_go_mongo_driver//mongo",
+    ],
+)
+

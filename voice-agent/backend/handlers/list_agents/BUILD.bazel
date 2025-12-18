@@ -1,0 +1,20 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+	name = "list_agents",
+	srcs = [
+		"handler.go",
+		"types.go",
+		"validator.go",
+		"permissions.go",
+	],
+	importpath = "sf1/voice-agent/backend/handlers/list_agents",
+	visibility = ["//visibility:public"],
+	deps = [
+		"//api/httpmw:httpmw",
+		"//voice-agent/backend/models",
+		"//api/rpc/common:common",
+		"@org_mongodb_go_mongo_driver//bson",
+	],
+)
+

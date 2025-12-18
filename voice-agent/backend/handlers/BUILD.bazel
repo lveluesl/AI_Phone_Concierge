@@ -1,0 +1,6 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+# This BUILD file intentionally does not define a library for the folder itself.
+# Each handler under the subdirectories (e.g., create_agent, list_calls, etc.)
+# has its own go_library target with proper importpath and deps.
+# Keeping this file present avoids accidental globbing by higher-level rules.

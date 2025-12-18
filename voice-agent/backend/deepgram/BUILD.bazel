@@ -1,0 +1,17 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "deepgram",
+    srcs = glob(["*.go"], exclude = ["*_test.go"]),
+    importpath = "sf1/voice-agent/backend/deepgram",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_gorilla_websocket//:go_default_library",
+    ],
+)
+
+go_test(
+    name = "deepgram_test",
+    srcs = glob(["*_test.go"]),
+    embed = [":deepgram"],
+)

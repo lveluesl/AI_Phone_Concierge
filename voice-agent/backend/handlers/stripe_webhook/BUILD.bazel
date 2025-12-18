@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "stripe_webhook",
+    srcs = ["handler.go"],
+    importpath = "sf1/voice-agent/backend/handlers/stripe_webhook",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//api/httpmw:httpmw",
+        "//voice-agent/backend/httpmw:httpmw",
+        "//voice-agent/backend/models",
+    ],
+)
+

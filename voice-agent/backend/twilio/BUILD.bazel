@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "twilio",
+    srcs = glob(["*.go"]),
+    importpath = "sf1/voice-agent/backend/twilio",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//voice-agent/backend/config",
+        "//voice-agent/backend/elevenlabs",
+        "//voice-agent/backend/sessions",
+        "//voice-agent/backend/models",
+        "@com_github_gorilla_websocket//:go_default_library",
+        "@org_mongodb_go_mongo_driver//bson",
+
+    ],
+)
+

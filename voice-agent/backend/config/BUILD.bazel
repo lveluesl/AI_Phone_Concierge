@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "config",
+    srcs = glob(["*.go"], exclude = ["*_test.go"]),  # don't compile tests into the library
+    importpath = "sf1/voice-agent/backend/config",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "config_test",
+    srcs = glob(["*_test.go"]),  # picks up env_test.go automatically
+    embed = [":config"],
+)

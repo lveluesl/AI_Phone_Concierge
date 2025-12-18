@@ -1,0 +1,24 @@
+# Environment files with secrets
+*.env.sh
+*.env.sh.backup
+**/dev_config.sh
+**/*.env
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Backup files
+*.backup
+*.bak
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "sessions",
+    srcs = ["sessions.go"],
+    importpath = "sf1/voice-agent/backend/sessions",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//voice-agent/backend/deepgram",
+        "//voice-agent/backend/elevenlabs",
+        "//voice-agent/backend/models",
+        "//shared/openrouter",
+        "@com_github_gorilla_websocket//:go_default_library",
+    ],
+)
+

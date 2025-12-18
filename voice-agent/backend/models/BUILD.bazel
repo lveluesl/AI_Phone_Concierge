@@ -1,0 +1,26 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+# Voice agent related model types and store utilities.
+# Note: these files declare package "models" for compatibility with the root models package.
+go_library(
+    name = "models",
+    srcs = glob(["*.go"], exclude=["*_test.go"]),
+    importpath = "sf1/voice-agent/backend/models",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@org_mongodb_go_mongo_driver//bson",
+        "@org_mongodb_go_mongo_driver//mongo",
+        "@org_mongodb_go_mongo_driver//mongo/options",
+        "//shared/openrouter",
+    ],
+)
+
+go_test(
+    name = "models_test",
+    srcs = glob(["*_test.go"]),
+    embed = [":models"],
+    deps = [
+        "@org_mongodb_go_mongo_driver//mongo/integration/mtest",
+        "@org_mongodb_go_mongo_driver//bson",
+    ],
+)

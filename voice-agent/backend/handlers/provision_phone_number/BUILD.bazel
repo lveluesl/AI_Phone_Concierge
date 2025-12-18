@@ -1,0 +1,23 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "provision_phone_number",
+    srcs = [
+        "handler.go",
+        "permissions.go",
+        "types.go",
+        "validator.go",
+    ],
+    importpath = "sf1/voice-agent/backend/handlers/provision_phone_number",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//voice-agent/backend/config",
+        "//api/httpmw:httpmw",
+        "//api/rpc/common:common",
+        "//voice-agent/backend/twilio:twilio",
+        "@org_mongodb_go_mongo_driver//bson",
+        "@org_mongodb_go_mongo_driver//mongo",
+        "//voice-agent/backend/models", 
+    ],
+)
+

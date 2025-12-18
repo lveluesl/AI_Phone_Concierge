@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "create_agent",
+    srcs = [
+        "handler.go",
+        "types.go",
+        "validator.go",
+        "permissions.go",
+    ],
+    importpath = "sf1/voice-agent/backend/handlers/create_agent",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//api/models",
+        "//api/httpmw:httpmw",
+        "//voice-agent/backend/models",
+        "//api/rpc/common:common",
+        "@org_mongodb_go_mongo_driver//bson",
+    ],
+)
+
+go_test(
+    name = "create_agent_test",
+    srcs = ["handler_test.go"],
+    embed = [":create_agent"],
+    deps = [
+        "//api/models",
+        "//voice-agent/backend/models",
+        "//api/rpc",
+        "@org_mongodb_go_mongo_driver//mongo/integration/mtest",
+    ],
+)

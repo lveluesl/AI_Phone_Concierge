@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "end_call",
+    srcs = [
+        "handler.go",
+        "types.go",
+    ],
+    importpath = "sf1/voice-agent/backend/handlers/end_call",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//api/httpmw:httpmw",
+        "//api/rpc/common:common",
+        "//voice-agent/backend/models",
+    ],
+)

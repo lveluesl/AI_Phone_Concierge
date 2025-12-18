@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "list_billing_history",
+    srcs = ["handler.go"],
+    importpath = "sf1/voice-agent/backend/handlers/list_billing_history",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//api/httpmw:httpmw",
+        "//api/rpc/common:common",
+        "//voice-agent/backend/models",
+        "@org_mongodb_go_mongo_driver//bson",
+        "@org_mongodb_go_mongo_driver//mongo/options",
+    ],
+)
+

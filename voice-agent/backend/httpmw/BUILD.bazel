@@ -1,0 +1,23 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "httpmw",
+    srcs = [
+        "stripe.go",
+        "twilio.go",
+    ],
+    importpath = "sf1/voice-agent/backend/httpmw",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//voice-agent/backend/config:config",  # was //api/config
+    ],
+)
+
+go_test(
+    name = "httpmw_test",
+    srcs = ["twilio_test.go"],
+    embed = [":httpmw"],
+    deps = [
+        "//voice-agent/backend/config:config",  # add any extra deps your tests import
+    ],
+)

@@ -1,0 +1,62 @@
+load("@rules_go//go:def.bzl", "go_binary")
+
+go_binary(
+    name = "server",
+    srcs = ["main.go"],
+    importpath = "sf1/voice-agent/backend/cmd/server",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//voice-agent/backend/config",
+        "//api/models",
+        "//api/mongo",
+        "//api/rpc",
+        "//rpcz",
+        "//voice-agent/backend/openrouter",
+        
+        # Authentication handlers (for Register page)
+        "//api/rpc/handlers/send_login_code_email",
+        "//api/rpc/handlers/login_by_email_verification",
+        "//mail",
+        "//mail/templates",
+        
+        # Voice agent packages
+        "//voice-agent/backend/models",
+        "//voice-agent/backend/deepgram",
+        "//voice-agent/backend/elevenlabs",
+        "//voice-agent/backend/sessions",
+        "//voice-agent/backend/twilio",
+        
+        # Voice agent handlers
+        "//voice-agent/backend/handlers/check_pro_requirement",
+        "//voice-agent/backend/handlers/create_voice_agent_subscription",
+        "//voice-agent/backend/handlers/create_pro_subscription",
+        "//voice-agent/backend/handlers/create_agent",
+        "//voice-agent/backend/handlers/update_agent",
+        "//voice-agent/backend/handlers/delete_agent",
+        "//voice-agent/backend/handlers/create_scheduled_outbound_call",
+        "//voice-agent/backend/handlers/provision_phone_number",
+        "//voice-agent/backend/handlers/list_agents",
+        "//voice-agent/backend/handlers/list_billing_history",
+        "//voice-agent/backend/handlers/list_billing_call_details",
+        "//voice-agent/backend/handlers/get_agent",
+        "//voice-agent/backend/handlers/list_calls",
+        "//voice-agent/backend/handlers/get_call",
+		"//voice-agent/backend/handlers/get_call_summary",
+		"//voice-agent/backend/handlers/delete_call_summary",
+        "//voice-agent/backend/handlers/list_faqs",
+        "//voice-agent/backend/handlers/upsert_faq",
+        "//voice-agent/backend/handlers/start_inbound_call",
+        "//voice-agent/backend/handlers/end_call",
+        "//voice-agent/backend/handlers/append_transcript",
+        "//voice-agent/backend/handlers/finalize_transcript",
+        "//voice-agent/backend/handlers/list_transcript_items",
+        "//voice-agent/backend/handlers/summarize_call",
+        "//voice-agent/backend/handlers/process_phone_call",
+        "//voice-agent/backend/handlers/generate_ai_phone_response",
+        "//voice-agent/backend/handlers/stripe_webhook",
+        "//api/httpmw:httpmw",
+        
+        "@org_mongodb_go_mongo_driver//bson",
+
+    ],
+)

@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "create_scheduled_outbound_call",
+    srcs = [
+        "handler.go",
+        "types.go",
+    ],
+    importpath = "sf1/voice-agent/backend/handlers/create_scheduled_outbound_call",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//api/httpmw:httpmw",
+        "//api/models:models",
+        "//api/rpc/common:common",
+        "//voice-agent/backend/models",
+    ],
+)
+

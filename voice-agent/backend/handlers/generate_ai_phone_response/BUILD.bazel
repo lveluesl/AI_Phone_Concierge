@@ -1,0 +1,30 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "generate_ai_phone_response",
+    srcs = [
+        "handler.go",
+        "types.go",
+        "validator.go",
+    ],
+    importpath = "sf1/voice-agent/backend/handlers/generate_ai_phone_response",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//api/httpmw:httpmw",
+        "//api/rpc/common:common",
+        "//voice-agent/backend/models",
+    ],
+)
+
+go_test(
+    name = "generate_ai_phone_response_test",
+    srcs = [
+        "handler_test.go",
+        "types_test.go",
+        "validator_test.go",
+    ],
+    embed = [":generate_ai_phone_response"],
+    deps = [
+        "//api/models",
+    ],
+)

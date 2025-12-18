@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "summarize_call",
+    srcs = ["handler.go"],
+    importpath = "sf1/voice-agent/backend/handlers/summarize_call",
+    deps = [
+        "//api/models",
+        "//api/httpmw:httpmw",
+        "//voice-agent/backend/models",
+        "//api/rpc/common:common",
+        "//voice-agent/backend/handlers/generate_ai_phone_response:generate_ai_phone_response",
+    ],
+    visibility = ["//visibility:public"],
+)

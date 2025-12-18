@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "process_phone_call",
+    srcs = [
+        "handler.go",
+    ],
+    importpath = "sf1/voice-agent/backend/handlers/process_phone_call",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//api/models",
+        "//voice-agent/backend/config",
+        "//voice-agent/backend/deepgram",
+        "//api/httpmw:httpmw",
+        "//api/rpc/common:common",
+        "//voice-agent/backend/models", 
+    ],
+)
+
